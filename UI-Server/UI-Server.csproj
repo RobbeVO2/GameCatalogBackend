@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
@@ -6,7 +6,8 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <RootNamespace>GameCatalog.UI_Server</RootNamespace>
         <AssemblyName>GameCatalog.UI-Server</AssemblyName>
-    </PropertyGroup>
+      <UserSecretsId>cddd6684-6d5d-4420-9a2e-cc5c5690ede7</UserSecretsId>
+  </PropertyGroup>
 
     <PropertyGroup>
         <InvariantGlobalization>true</InvariantGlobalization>
@@ -14,8 +15,8 @@
 
     <ItemGroup>
         <PackageReference Include="AutoMapper" Version="14.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.19"/>
-        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.19" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
     </ItemGroup>
 
     <ItemGroup>

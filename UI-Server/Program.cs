@@ -9,6 +9,9 @@ const string userRole = "USER";
 
 
 var builder = WebApplication.CreateBuilder(args);
+var apiKey = builder.Configuration["HuggingFace:ApiKey"];
+
+Environment.SetEnvironmentVariable("HF_API_KEY", apiKey);
 
 builder.Services.AddDbContext<GcDbContext>(optionsBuilder => 
     optionsBuilder.UseSqlite("Data Source=GameCatalog.db"));
