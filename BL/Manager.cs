@@ -58,45 +58,47 @@ public class Manager(IRepository repo) : IManager
         return repo.SaveGame(game) ? game.Id : null;
     }
 
-    private static async Task<IEnumerable<Genre>> GenerateGenres(string name, string description)
+    private static async Task<IEnumerable<string>> GenerateGenres(string name, string description)
     {
         var apiKey = Environment.GetEnvironmentVariable("HF_Api_Key");
         var client = new HttpClient();
         client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
 
         var text = $"{name}: {description}";
-        var labels = Enum.GetNames(typeof(Genre)).ToList();
-
-        var data = new
+        TextReader reader = File.OpenText("../BL.Domain/Genres.csv");
+        var genreString = reader.ReadLine();
+        if (genreString != null)
         {
-            inputs = text,
-            parameters = new
+            var allGenres = genreString.Split(",").ToList();
+
+            var data = new
             {
-                candidate_labels = labels,
-                multi_label = true
+                inputs = text,
+                parameters = new
+                {
+                    candidate_labels = allGenres,
+                    multi_label = true
+                }
+            };
+
+            var json = JsonSerializer.Serialize(data);
+            var response = await client.PostAsync(
+                "https://api-inference.huggingface.co/models/facebook/bart-large-mnli",
+                new StringContent(json, Encoding.UTF8, "application/json")
+            );
+
+            var resultJson = await response.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<HFResult>(resultJson);
+
+            var filtered = new List<string>();
+            for (var i = 0; i < result!.labels.Count; i++)
+            {
+                if (result.scores[i] >= 0.4f)
+                    filtered.Add(result.labels[i]);
             }
-        };
-
-        var json = JsonSerializer.Serialize(data);
-        var response = await client.PostAsync(
-            "https://api-inference.huggingface.co/models/facebook/bart-large-mnli",
-            new StringContent(json, Encoding.UTF8, "application/json")
-        );
-
-        var resultJson = await response.Content.ReadAsStringAsync();
-        var result = JsonSerializer.Deserialize<HFResult>(resultJson);
-
-        var filtered = new List<string>();
-        for (var i = 0; i < result!.labels.Count; i++)
-        {
-            if (result.scores[i] >= 0.4f)
-                filtered.Add(result.labels[i]);
-        }
-
-        var genres = filtered
-            .Select(Enum.Parse<Genre>)
-            .ToList();
         
-        return genres;
+            return filtered;
+        }
+        return null;
     }
 }

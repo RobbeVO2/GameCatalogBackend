@@ -24,8 +24,8 @@ public static class DataSeeder
                 "Forge your own path in Hollow Knight! An epic action adventure through a vast, ruined kingdom of insects and heroes.",
             ImageUrl =
                 "https://static1.squarespace.com/static/606d4deb4db8c15ea53b3624/606d51e7b9917d54cb7b9581/607574683ef75c7c3883b469/1619054981590/Key_Art_02_layered.png?format=1500w",
-            Genres = new List<Genre>
-                { Genre.Adventure, Genre.Metroidvania, Genre.Singleplayer, Genre.Story, Genre.TwoDPlatformer }
+            Genres = new List<string>
+                { "Adventure", "Metroidvania", "Singleplayer", "Story", "2D Platformer" }
         };
 
         var g2 = new Game
@@ -34,7 +34,7 @@ public static class DataSeeder
             Description =
                 "Step into a world of discovery, exploration, and adventure in The Legend of Zelda: Breath of the Wild.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/c/c6/The_Legend_of_Zelda_Breath_of_the_Wild.jpg",
-            Genres = new List<Genre> { Genre.Adventure, Genre.Story, Genre.Freeroam, Genre.Singleplayer }
+            Genres = new List<string> { "Adventure", "Story", "Freeroam", "Singleplayer" }
         };
 
         var g3 = new Game
@@ -43,7 +43,7 @@ public static class DataSeeder
             Description =
                 "Battle it out in the biggest crossover fighting game ever with over 70 characters from across gaming history.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/5/50/Super_Smash_Bros._Ultimate.jpg",
-            Genres = new List<Genre> { Genre.Fighting, Genre.PlatformFighter, Genre.Multiplayer, Genre.Party }
+            Genres = new List<string> { "Fighting", "Platform Fighter", "Multiplayer", "Party" }
         };
 
         var g4 = new Game
@@ -52,7 +52,7 @@ public static class DataSeeder
             Description =
                 "A vast action RPG developed by FromSoftware in collaboration with George R. R. Martin, featuring open-world exploration and challenging combat.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/b/b9/Elden_Ring_Box_art.jpg",
-            Genres = new List<Genre> { Genre.RPG, Genre.Adventure, Genre.Story, Genre.Freeroam, Genre.Singleplayer }
+            Genres = new List<string> { "RPG", "Adventure", "Story", "Freeroam", "Singleplayer" }
         };
 
         var g5 = new Game
@@ -61,7 +61,7 @@ public static class DataSeeder
             Description =
                 "A social deduction multiplayer game where crewmates work together while impostors try to sabotage and eliminate them.",
             ImageUrl = "https://cdn1.epicgames.com/salesEvent/salesEvent/amoguslandscape_2560x1440-3fac17e8bb45d81ec9b2c24655758075",
-            Genres = new List<Genre> { Genre.SocialDeduction, Genre.Multiplayer, Genre.Party }
+            Genres = new List<string> { "Social Deduction", "Multiplayer", "Party" }
         };
 
         var g6 = new Game
@@ -70,8 +70,8 @@ public static class DataSeeder
             Description =
                 "A sandbox game where players can build, explore, and survive in procedurally generated worlds made of blocks.",
             ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBw9g6jfRMqOerLIjz4rhmQK5-V3D19bbjdw&s",
-            Genres = new List<Genre>
-                { Genre.Sandbox, Genre.Simulation, Genre.Freeroam, Genre.Multiplayer, Genre.Singleplayer }
+            Genres = new List<string>
+                { "Sandbox", "Simulation", "Freeroam", "Multiplayer", "Singleplayer" }
         };
 
         var g7 = new Game
@@ -80,7 +80,7 @@ public static class DataSeeder
             Description =
                 "Nintendo's flagship kart racing game featuring iconic characters, crazy tracks, and frantic multiplayer fun.",
             ImageUrl = "https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/ncom/software/switch/70010000000153/de697f487a36d802dd9a5ff0341f717c8486221f2f1219b675af37aca63bc453",
-            Genres = new List<Genre> { Genre.Racing, Genre.Party, Genre.Multiplayer }
+            Genres = new List<string> { "Racing", "Party", "Multiplayer" }
         };
 
         var g8 = new Game
@@ -89,7 +89,7 @@ public static class DataSeeder
             Description =
                 "Journey through a mysterious land and defeat massive colossi in a minimalist but powerful adventure.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/f/f8/Shadow_of_the_Colossus_%282005%29_cover.jpg",
-            Genres = new List<Genre> { Genre.Adventure, Genre.Singleplayer }
+            Genres = new List<string> { "Adventure", "Singleplayer" }
         };
 
         var g9 = new Game
@@ -97,7 +97,7 @@ public static class DataSeeder
             Name = "Super Mario Odyssey",
             Description = "Mario embarks on a globe-trotting 3D platforming adventure to rescue Princess Peach.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Super_Mario_Odyssey.jpg/250px-Super_Mario_Odyssey.jpg",
-            Genres = new List<Genre> { Genre.Adventure, Genre.ThreeDPlatformer, Genre.Collectathon }
+            Genres = new List<string> { "Adventure", "3D Platformer", "Collectathon" }
         };
 
         var g10 = new Game
@@ -106,7 +106,7 @@ public static class DataSeeder
             Description =
                 "A branching narrative game where choices determine the fates of androids in a futuristic Detroit.",
             ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzop0r2Wu56_OQNaXPXu-kh0K23_EjPRQgkg&s",
-            Genres = new List<Genre> { Genre.Story, Genre.ChooseYourOwnAdventure, Genre.Singleplayer }
+            Genres = new List<string> { "Story", "Choose Your Own Adventure", "Singleplayer" }
         };
 
         var g11 = new Game
@@ -114,7 +114,7 @@ public static class DataSeeder
             Name = "Disco Elysium",
             Description = "A groundbreaking RPG focused almost entirely on story, dialogue, and player choices.",
             ImageUrl = "https://maceandcrown.com/wp-content/uploads/2023/10/IMG_20231027_150031-900x1200.jpg",
-            Genres = new List<Genre> { Genre.Story, Genre.RPG, Genre.Singleplayer }
+            Genres = new List<string> { "Story", "RPG", "Singleplayer" }
         };
 
         var g12 = new Game
@@ -123,7 +123,7 @@ public static class DataSeeder
             Description =
                 "Kratos and Atreus journey across Norse mythology in this epic story-driven action-adventure.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/God_of_War_4_cover.jpg/250px-God_of_War_4_cover.jpg",
-            Genres = new List<Genre> { Genre.Adventure, Genre.Story, Genre.Singleplayer, Genre.RPG }
+            Genres = new List<string> { "Adventure", "Story", "Singleplayer", "RPG" }
         };
 
         var g13 = new Game
@@ -132,7 +132,7 @@ public static class DataSeeder
             Description =
                 "An epic tale of life in America at the dawn of the modern age. Adventure and story blend seamlessly in its vast open world.",
             ImageUrl = "https://image.api.playstation.com/cdn/UP1004/CUSA03041_00/Hpl5MtwQgOVF9vJqlfui6SDB5Jl4oBSq.png",
-            Genres = new List<Genre> { Genre.Adventure, Genre.Story, Genre.Freeroam, Genre.RPG, Genre.Singleplayer }
+            Genres = new List<string> { "Adventure", "Story", "Freeroam", "RPG", "Singleplayer" }
         };
 
         var g14 = new Game
@@ -141,7 +141,7 @@ public static class DataSeeder
             Description =
                 "A massively popular online battle royale where players fight to be the last one standing, build structures, and compete in fast-paced matches.",
             ImageUrl = "https://assets-prd.ignimgs.com/2025/04/02/nintendoswitch2-fortnite-keyart-square-1743635675429.jpg",
-            Genres = new List<Genre> { Genre.BattleRoyale, Genre.Multiplayer, Genre.ThirdPersonShooter, Genre.Sandbox }
+            Genres = new List<string> { "Battle Royale", "Multiplayer", "Third Person Shooter", "Sandbox" }
         };
 
         var g15 = new Game
@@ -150,10 +150,10 @@ public static class DataSeeder
             Description =
                 "High-powered vehicles meet soccer in this fast-paced multiplayer game where players compete in teams to score goals using rocket-powered cars.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/thumb/1/13/Rocket_League_cover.png/250px-Rocket_League_cover.png",
-            Genres = new List<Genre>
+            Genres = new List<string>
             {
-                Genre.Sports,
-                Genre.Multiplayer
+                "Sports",
+                "Multiplayer"
             }
         };
 
@@ -163,11 +163,11 @@ public static class DataSeeder
             Description =
                 "One of the world’s most popular MOBAs where players compete in 5v5 matches, aiming to destroy the enemy nexus with strategic teamwork.",
             ImageUrl = "https://gaming-cdn.com/images/products/9456/orig/league-of-legends-pc-game-cover.jpg?v=1747212286",
-            Genres = new List<Genre>
+            Genres = new List<string>
             {
-                Genre.Multiplayer,
-                Genre.RPG,
-                Genre.Fighting
+                "Multiplayer",
+                "RPG",
+                "Fighting"
             }
         };
 
@@ -177,11 +177,11 @@ public static class DataSeeder
             Description =
                 "A team-based hero shooter where players select unique heroes and compete in objective-based game modes.",
             ImageUrl = "https://upload.wikimedia.org/wikipedia/en/5/51/Overwatch_cover_art.jpg",
-            Genres = new List<Genre>
+            Genres = new List<string>
             {
-                Genre.HeroShooter,
-                Genre.Multiplayer,
-                Genre.FirstPersonShooter
+                "Hero Shooter",
+                "Multiplayer",
+                "First Person Shooter"
             }
         };
 
@@ -191,11 +191,11 @@ public static class DataSeeder
             Description =
                 "A free-to-play battle royale experience with fast-paced gunplay, vehicles, and squad-based action.",
             ImageUrl = "https://image.api.playstation.com/vulcan/ap/rnd/202503/2819/1651043aae33bdb6cf17d9992409d2ec5cc4856eb76228f6.png",
-            Genres = new List<Genre>
+            Genres = new List<string>
             {
-                Genre.FirstPersonShooter,
-                Genre.BattleRoyale,
-                Genre.Multiplayer
+                "First Person Shooter",
+                "Battle Royale",
+                "Multiplayer"
             }
         };
 
@@ -205,9 +205,9 @@ public static class DataSeeder
             Description =
                 "A collection of party games where players join via their phones. Great for online group fun with trivia, drawing, and chaos!",
             ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFd2NegOA1cD4F5z4NIZljV4BGWPOh5p53Hg&s",
-            Genres = new List<Genre>
+            Genres = new List<string>
             {
-                Genre.Party,
+                "Party"
             }
         };
 

@@ -10,7 +10,7 @@ const string userRole = "USER";
 
 var builder = WebApplication.CreateBuilder(args);
 
-Environment.SetEnvironmentVariable("HF_Api_Key", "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");
+Environment.SetEnvironmentVariable("HF_Api_Key", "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");
 
 builder.Services.AddDbContext<GcDbContext>(optionsBuilder => 
     optionsBuilder.UseSqlite("Data Source=GameCatalog.db"));

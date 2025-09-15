@@ -44,7 +44,7 @@ public class Repository(
         var account = ctx.Accounts.Include(account => account.Reviews).ThenInclude(review => review.Game)
             .SingleOrDefault(account => account.Identity.UserName.ToLower().Equals(username.ToLower()));
         if (account == null) return new List<Game>();
-        var genres = new Dictionary<Genre, int>();
+        var genres = new Dictionary<string, int>();
         foreach (var review in account.Reviews)
         {
             foreach (var genre in review.Game.Genres)

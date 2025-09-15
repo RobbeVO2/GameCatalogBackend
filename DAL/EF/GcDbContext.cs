@@ -37,11 +37,16 @@ public class GcDbContext : IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Game>(entity =>
         {
             entity.HasKey(game => game.Id);
-            entity.Property(game => game.Genres).HasConversion(
-                gen => string.Join(',', gen.Select(game => game.ToString())),
-                gen => gen.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Enum.Parse<Genre>).ToList()
-            ).IsRequired();
+            entity.Property(game => game.Genres)
+                .HasConversion(
+                    gen => string.Join(',', gen),
+                    gen => gen
+                        .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                        .ToList()
+                )
+                .IsRequired();
         });
+
 
         modelBuilder.Entity<Review>(r => { r.HasKey(review => review.Id); });
 

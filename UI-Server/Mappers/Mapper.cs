@@ -14,23 +14,15 @@ public static class Mapper
 
     private static GameDto ToDto(Game game)
     {
-        var genres = GetGameGenres(game);
         var avgRating = CalculateAverageRating(game);
 
-        return new GameDto(game.Id, game.Name, game.Description, game.ImageUrl, genres, avgRating);
+        return new GameDto(game.Id, game.Name, game.Description, game.ImageUrl, game.Genres, avgRating);
     }
 
     private static double CalculateAverageRating(Game game)
     {
         if (game.Reviews == null || !game.Reviews.Any()) return 0;
         return Math.Round(game.Reviews.Average(r => r.Rating), 1, MidpointRounding.AwayFromZero);
-    }
-
-    private static List<string> GetGameGenres(Game game)
-    {
-        return game.Genres
-            .Select(genre => GetEnumDescription(genre))
-            .ToList();
     }
     
     private static string GetEnumDescription(Enum value)
@@ -60,7 +52,7 @@ public static class Mapper
             reviews = game.Reviews.Select(review => new ReviewDto(review.Title, review.Content, review.Rating)).ToList();
             avgRating = CalculateAverageRating(game);
         }
-        return new GameDetailsDto(game.Id, game.Name, game.Description, game.ImageUrl, GetGameGenres(game), reviews, avgRating);
+        return new GameDetailsDto(game.Id, game.Name, game.Description, game.ImageUrl, game.Genres, reviews, avgRating);
     }
 
     public static AccountDto ToAccountDto(string username, bool isAdmin)
