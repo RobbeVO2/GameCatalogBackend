@@ -60,7 +60,7 @@ public class Manager(IRepository repo) : IManager
 
     private static async Task<IEnumerable<string>> GenerateGenres(string name, string description)
     {
-        var apiKey = Environment.GetEnvironmentVariable("HF_Api_Key");
+        var apiKey = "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";
         var client = new HttpClient();
         client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
 
